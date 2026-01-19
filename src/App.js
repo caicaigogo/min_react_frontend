@@ -1,11 +1,11 @@
-import React, {useEffect, useState} from 'react';
+import {useEffect, useState} from 'react';
 import { Button, message, Input} from 'antd';
 import axios from 'axios';
 
 const App = () => {
   const [users, setUsers] = useState([]);
-  const [name, setName] = useState([]);
-  const [email, setEmail] = useState([]);
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
 
   useEffect(() => {
     axios.get('http://localhost:8080/api/users')
