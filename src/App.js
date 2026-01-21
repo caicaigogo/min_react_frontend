@@ -8,7 +8,7 @@ const App = () => {
   const [email, setEmail] = useState('');
 
   useEffect(() => {
-    axios.get('http://localhost:8080/api/users')
+    axios.get('/api/users')
       .then(response => {
         setUsers(response.data);
       })
@@ -18,7 +18,7 @@ const App = () => {
   }, []);
 
   const handleSaveUser = () => {
-    axios.post('http://localhost:8080/api/users', {name, email})
+    axios.post('/api/users', {name, email})
       .then(response => {
         setUsers([...users, response.data]);
         setName('');
